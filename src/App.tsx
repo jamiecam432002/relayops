@@ -8,25 +8,71 @@ import Team from './pages/Team';
 import Reports from './pages/Reports';
 import AppLayout from './ui/AppLayout';
 import Settings from './pages/Settings';
-import Login from './pages/Login';
+import LoginPage from './features/auth/LoginPage';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { AuthProvider } from './context/AuthProvider';
+import { OrganizationProvider } from './context/OrganizationProvider';
+import RequireOrganization from './features/auth/RequireOrganization';
+import RequireRole from './ui/RequireRole';
+import RoleHomeRedirect from './ui/RoleHomeRedirect';
+import MembershipTest from './features/organizations/MembershipTest';
+import TeamTest from './features/Team/TeamTest';
+import { ACCESS } from './config/permissions';
+import AccessDenied from './pages/AccessDenied';
+import MyJobs from './pages/MyJobs';
 
 function App() {
+	const queryClient = new QueryClient();
 	return (
-		<BrowserRouter>
-			<Routes>
-				<Route path='login' element={<Login />} />
-				<Route element={<AppLayout />}>
-					<Route index element={<Navigate replace to='overview' />} />
-					<Route path='app/:orgId/overview' element={<Overview />} />
-					<Route path='app/:orgId/work-orders' element={<WorkOrders />} />
-					<Route path='app/:orgId/dispatch' element={<Dispatch />} />
-					<Route path='app/:orgId/customers' element={<Customers />} />
-					<Route path='app/:orgId/team' element={<Team />} />
-					<Route path='app/:orgId/reports' element={<Reports />} />
-					<Route path='app/:orgId/settings' element={<Settings />} />
-				</Route>
-			</Routes>
-		</BrowserRouter>
+		<QueryClientProvider client={queryClient}>
+			<AuthProvider>
+				<OrganizationProvider>
+					<BrowserRouter>
+						<Routes>
+							<Route path='login' element={<LoginPage />} />
+							<Route element={<RequireOrganization />}>
+								<Route element={<AppLayout />}>
+									<Route index element={<RoleHomeRedirect />} />
+									<Route path='access-denied' element={<AccessDenied />} />
+									<Route path='/membership-test' element={<MembershipTest />} />
+									<Route path='/team-test' element={<TeamTest />} />
+									<Route
+										element={<RequireRole allowedRoles={ACCESS.overview} />}>
+										<Route path='overview' element={<Overview />} />
+									</Route>
+									<Route
+										element={<RequireRole allowedRoles={ACCESS.workOrders} />}>
+										<Route path='work-orders' element={<WorkOrders />} />
+									</Route>
+									<Route
+										element={<RequireRole allowedRoles={ACCESS.dispatch} />}>
+										<Route path='dispatch' element={<Dispatch />} />
+									</Route>
+									<Route
+										element={<RequireRole allowedRoles={ACCESS.customers} />}>
+										<Route path='customers' element={<Customers />} />
+									</Route>
+									<Route element={<RequireRole allowedRoles={ACCESS.team} />}>
+										<Route path='team' element={<Team />} />
+									</Route>
+									<Route
+										element={<RequireRole allowedRoles={ACCESS.reports} />}>
+										<Route path='reports' element={<Reports />} />
+									</Route>
+									<Route
+										element={<RequireRole allowedRoles={ACCESS.settings} />}>
+										<Route path='settings' element={<Settings />} />
+									</Route>
+									<Route element={<RequireRole allowedRoles={ACCESS.myJobs} />}>
+										<Route path='my-jobs' element={<MyJobs />} />
+									</Route>
+								</Route>
+							</Route>
+						</Routes>
+					</BrowserRouter>
+				</OrganizationProvider>
+			</AuthProvider>
+		</QueryClientProvider>
 	);
 }
 

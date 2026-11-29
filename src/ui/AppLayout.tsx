@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router';
-import AppSidebar from './AppSidebar';
+import AppSidebar from './SidebarElements/AppSidebar';
 import ClientBar from './HeaderElements/ClientBar';
 
 export default function AppLayout() {

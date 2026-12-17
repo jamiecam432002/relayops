@@ -66,12 +66,11 @@ export default function MainNav() {
 	const { role } = useOrganization();
 
 	const visibleItems = navItems.filter((item) => canAccess(role, item.roles));
-	console.log(visibleItems);
 	return (
 		<nav>
 			<ul className='flex flex-col gap-[0.8rem] lg:w-auto'>
 				{visibleItems.map((navitem) => (
-					<li>
+					<li key={navitem.label}>
 						<NavLink
 							to={navitem.path}
 							className='group block lg:flex items-center gap-[1.2rem] px-[8px] lg:px-[1.6rem] py-[1rem] text-white [&.active]:bg-action [&.active]:rounded-xl'>

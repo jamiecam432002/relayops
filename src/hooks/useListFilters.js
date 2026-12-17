@@ -4,7 +4,7 @@ export function useListFilters() {
 	const [searchParams, setSearchParams] = useSearchParams();
 
 	function getFilter(key) {
-		return searchParams.get(key) || 'all';
+		return searchParams.get(key);
 	}
 
 	function setFilter(key, value) {
@@ -22,5 +22,27 @@ export function useListFilters() {
 			return next;
 		});
 	}
-	return { getFilter, setFilter };
+
+	function getPage() {
+		const rawPage = searchParams.get('page');
+		if (rawPage === null) return 1;
+		const page = Number(rawPage);
+
+		return Number.isSafeInteger(page) && page > 0 ? page : 1;
+	}
+
+	function setPage(page) {
+		setSearchParams((current) => {
+			const next = new URLSearchParams(current);
+
+			if (page <= 1) {
+				next.delete('page');
+			} else {
+				next.set('page', String(page));
+			}
+
+			return next;
+		});
+	}
+	return { getFilter, setFilter, getPage, setPage };
 }

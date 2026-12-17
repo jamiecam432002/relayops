@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { useAuth } from './AuthProvider';
-import { useMemberships } from '@/features/organizations/useMemberships';
+import { useMemberships } from '@/features/Organizations/useMemberships';
 
 const OrganizationContext = createContext(null);
 

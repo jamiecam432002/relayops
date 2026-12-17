@@ -10,15 +10,20 @@ const variations = {
 };
 
 export default function Button({
+	type = 'button',
 	variation = 'primary',
 	size = 'medium',
 	children,
+	onClick,
+	disabled,
 }) {
 	let styles = `flex items-center font-semibold rounded-xl cursor-pointer`;
 	return (
 		<button
-			type='button'
-			className={`${styles} ${sizes[size]} ${variations[variation]}`}>
+			type={type}
+			className={`${styles} ${sizes[size]} ${variations[variation]}`}
+			onClick={onClick}
+			disabled={disabled}>
 			{children}
 		</button>
 	);

@@ -2,8 +2,8 @@ import OverviewStatCards from '../features/Overview/components/OverviewStatCards
 import AppPageActions from '../ui/HeaderElements/AppPageActions';
 import AppPageHeader from '../ui/HeaderElements/AppPageHeader';
 import AppPageHeading from '../ui/HeaderElements/AppPageHeading';
-import EntityDetail from '../ui/TableElements/EntityDetail';
-import CustomerTabs from '../features/Customers/CustomerTabs';
+import SummaryCard from '../ui/SummaryCard';
+import EntityTabs from '../ui/EntityTabs';
 import TodaysJobsTable from '../features/Overview/components/TodaysJobsTable';
 
 const orderItems = [
@@ -39,8 +39,8 @@ export default function Overview() {
 			</AppPageHeader>
 			<OverviewStatCards />
 			<div className='flex gap-4 mt-5'>
-				<EntityDetail items={orderItems} className='flex-[0_0_40%]' />
-				<CustomerTabs className='flex-1' />
+				<SummaryCard items={orderItems} className='flex-[0_0_40%]' />
+				<EntityTabs className='flex-1' />
 			</div>
 			<div className='mt-5'>
 				<TodaysJobsTable />

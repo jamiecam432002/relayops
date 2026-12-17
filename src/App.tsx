@@ -1,9 +1,10 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { BrowserRouter, Route, Routes } from 'react-router';
 
 import Overview from './pages/Overview';
 import WorkOrders from './pages/WorkOrders';
 import Dispatch from './pages/Dispatch';
 import Customers from './pages/Customers';
+import CustomerDetails from './pages/CustomerDetails';
 import Team from './pages/Team';
 import Reports from './pages/Reports';
 import AppLayout from './ui/AppLayout';
@@ -15,11 +16,10 @@ import { OrganizationProvider } from './context/OrganizationProvider';
 import RequireOrganization from './features/auth/RequireOrganization';
 import RequireRole from './ui/RequireRole';
 import RoleHomeRedirect from './ui/RoleHomeRedirect';
-import MembershipTest from './features/organizations/MembershipTest';
-import TeamTest from './features/Team/TeamTest';
 import { ACCESS } from './config/permissions';
 import AccessDenied from './pages/AccessDenied';
 import MyJobs from './pages/MyJobs';
+import WorkOrderDetails from './pages/WorkOrderDetails';
 
 function App() {
 	const queryClient = new QueryClient();
@@ -34,8 +34,7 @@ function App() {
 								<Route element={<AppLayout />}>
 									<Route index element={<RoleHomeRedirect />} />
 									<Route path='access-denied' element={<AccessDenied />} />
-									<Route path='/membership-test' element={<MembershipTest />} />
-									<Route path='/team-test' element={<TeamTest />} />
+
 									<Route
 										element={<RequireRole allowedRoles={ACCESS.overview} />}>
 										<Route path='overview' element={<Overview />} />
@@ -45,6 +44,14 @@ function App() {
 										<Route path='work-orders' element={<WorkOrders />} />
 									</Route>
 									<Route
+										element={<RequireRole allowedRoles={ACCESS.workOrders} />}>
+										<Route
+											path='work-orders/:workOrderId'
+											element={<WorkOrderDetails />}
+										/>
+									</Route>
+
+									<Route
 										element={<RequireRole allowedRoles={ACCESS.dispatch} />}>
 										<Route path='dispatch' element={<Dispatch />} />
 									</Route>
@@ -52,6 +59,14 @@ function App() {
 										element={<RequireRole allowedRoles={ACCESS.customers} />}>
 										<Route path='customers' element={<Customers />} />
 									</Route>
+									<Route
+										element={<RequireRole allowedRoles={ACCESS.customers} />}>
+										<Route
+											path='customers/:customerId'
+											element={<CustomerDetails />}
+										/>
+									</Route>
+
 									<Route element={<RequireRole allowedRoles={ACCESS.team} />}>
 										<Route path='team' element={<Team />} />
 									</Route>

@@ -1,7 +1,7 @@
 import AppPageHeader from '../ui/HeaderElements/AppPageHeader';
 import AppPageHeading from '../ui/HeaderElements/AppPageHeading';
 import AppPageActions from '../ui/HeaderElements/AppPageActions';
-import SettingsForm from '../features/Settings/SettingsForm';
+import SettingsForm from '../features/Settings/components/SettingsForm';
 
 export default function Settings() {
 	return (

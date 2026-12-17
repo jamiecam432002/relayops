@@ -1,3 +1,7 @@
-export default function ButtonGroup({ children }) {
-	return <div className='flex gap-4 justify-end mt-5'>{children}</div>;
+export default function ButtonGroup({ children, className }) {
+	return (
+		<div className={`flex gap-4 justify-end ${className || ''}`}>
+			{children}
+		</div>
+	);
 }

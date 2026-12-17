@@ -1,5 +1,6 @@
 import { cn } from 'cn';
 import { createContext, useContext } from 'react';
+import Pagination from './Pagination';
 
 const DataTableContext = createContext();
 
@@ -12,6 +13,7 @@ export default function DataTable({
 	children,
 	columns,
 	variation = 'default',
+	pagination,
 }) {
 	return (
 		<DataTableContext.Provider value={{ columns, variation }}>
@@ -21,6 +23,7 @@ export default function DataTable({
 					role='table'>
 					{children}
 				</table>
+				{pagination && <Pagination {...pagination} />}
 			</div>
 		</DataTableContext.Provider>
 	);

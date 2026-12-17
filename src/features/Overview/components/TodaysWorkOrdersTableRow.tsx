@@ -1,6 +1,6 @@
 import StatusBadge from '../../../ui/StatusBadge';
 import DataTable from '../../../ui/TableElements/DataTable';
-import { workorderBadgeConfig } from '../../../ui/Badge/workorderBadgeConfig';
+import { workorderStatusConfig } from '../../../ui/Badge/workorderBadgeConfig';
 
 export default function TodaysWorkOrdersTableRow({ workorder }) {
 	return (
@@ -21,7 +21,7 @@ export default function TodaysWorkOrdersTableRow({ workorder }) {
 				{workorder.time}
 			</td>
 			<td role='cell' className='px-6 py-4 text-secondary'>
-				<StatusBadge status={workorder.status} config={workorderBadgeConfig} />
+				<StatusBadge status={workorder.status} config={workorderStatusConfig} />
 			</td>
 		</DataTable.Row>
 	);
